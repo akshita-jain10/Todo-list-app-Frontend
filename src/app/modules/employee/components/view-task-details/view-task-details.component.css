@@ -1,0 +1,231 @@
+.task-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  min-height: 37vh;
+
+  .task-card {
+    margin-bottom: 20px;
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+
+    .task-details {
+      padding: 20px;
+
+      .task-name {
+        font-size: 20px;
+        font-weight: bold;
+        color: #108ee9;
+        margin-bottom: 10px;
+      }
+
+      .task-description {
+        margin-bottom: 10px;
+        line-height: 1.6;
+      }
+
+      .task-info {
+        display: flex;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+        margin-top: 10px;
+
+        .info-row {
+          flex: 0 0 50%;
+          display: flex;
+          align-items: center;
+          margin-bottom: 8px;
+
+          .info-label {
+            font-weight: 600;
+            margin-right: 5px;
+            color: #666;
+          }
+
+          .info-value {
+            font-weight: bold;
+            color: #333;
+          }
+
+          .high-priority {
+            color: #f44336;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Attachment Section Styles */
+.attachment-section {
+  margin: 20px 0;
+}
+
+.attachment-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #108ee9;
+  margin: 16px 0;
+}
+
+.attachment-title mat-icon {
+  color: #108ee9;
+}
+
+.attachment-container {
+  background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+  padding: 20px;
+  border-radius: 12px;
+  border: 2px solid #108ee9;
+}
+
+.attachment-info-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #fff3cd;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  border-left: 4px solid #ffc107;
+}
+
+.attachment-info-banner mat-icon {
+  color: #ff9800;
+}
+
+.attachment-info-banner span {
+  font-size: 14px;
+  color: #856404;
+}
+
+.attachment-image {
+  max-width: 100%;
+  max-height: 500px;
+  display: block;
+  margin: 0 auto 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  object-fit: contain;
+  background-color: white;
+  padding: 8px;
+}
+
+.attachment-image:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.attachment-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.attachment-actions button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.attachment-filename {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #666;
+  margin: 0;
+}
+
+.attachment-filename mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.card-container {
+  margin: 16px;
+  max-width: 60%;
+  padding-bottom: 30px;
+}
+
+mat-card {
+  padding: 10px;
+}
+
+.example-header-image {
+  background-image: url('https://material.angular.io/assets/img/examples/shiba1.jpg');
+  background-size: cover;
+}
+
+mat-card-content {
+  margin-top: 10px;
+}
+
+.comment-card {
+  margin-top: 20px;
+}
+
+.comment-card h4 {
+  color: #108ee9;
+  margin-bottom: 16px;
+}
+
+.comment-item {
+  transition: transform 0.2s ease;
+}
+
+.comment-item:hover {
+  transform: translateX(4px);
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .attachment-image {
+    max-height: 350px;
+  }
+
+  .attachment-actions {
+    flex-direction: column;
+  }
+
+  .attachment-actions button {
+    width: 100%;
+  }
+
+  .attachment-info-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .task-info .info-row {
+    flex: 0 0 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .attachment-image {
+    max-height: 250px;
+  }
+
+  .attachment-title {
+    font-size: 16px;
+  }
+
+  .attachment-container {
+    padding: 12px;
+  }
+}

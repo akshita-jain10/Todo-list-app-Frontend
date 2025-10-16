@@ -1,0 +1,79 @@
+<div class="container">
+    <h2>Post Task</h2>
+    <form [formGroup]="taskForm">
+        
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Title</mat-label>
+            <input matInput type="text" placeholder="Title" formControlName="title"/>
+            <mat-error *ngIf="taskForm.get('title')?.hasError('required')">This Input Is Required!</mat-error>
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Description</mat-label>
+            <textarea matInput placeholder="Description" formControlName="description" rows="4"></textarea>
+            <mat-error *ngIf="taskForm.get('description')?.hasError('required')">This Input Is Required!</mat-error>
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Due Date</mat-label>
+            <input matInput [matDatepicker]="dueDatePicker" placeholder="Choose a due date" formControlName="dueDate">
+            <mat-datepicker-toggle matSuffix [for]="dueDatePicker"></mat-datepicker-toggle>
+            <mat-datepicker #dueDatePicker></mat-datepicker>
+            <mat-error *ngIf="taskForm.get('dueDate')?.hasError('required')">This Input Is Required!</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Select the priority</mat-label>
+            <mat-select formControlName="priority" name="Priority">
+                <mat-option *ngFor="let priority of listOfPriorities" [value]="priority">{{priority}}</mat-option>
+            </mat-select>
+            <mat-error *ngIf="taskForm.get('priority')?.hasError('required')">This Input Is Required!</mat-error>
+        </mat-form-field>
+    
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Select the Employee</mat-label>
+            <mat-select formControlName="employeeId" name="employeeId">
+                <mat-option *ngFor="let employee of listOfEmployees" [value]="employee.id">{{employee.name}}</mat-option>
+            </mat-select>
+            <mat-error *ngIf="taskForm.get('employeeId')?.hasError('required')">This Input Is Required!</mat-error>
+        </mat-form-field>
+
+        <!-- NEW: File Upload Section -->
+        <div class="file-upload-section">
+            <label class="file-label">Attach Image (Optional)</label>
+            <div class="file-input-wrapper">
+                <input type="file" 
+                       #fileInput 
+                       (change)="onFileSelected($event)" 
+                       accept="image/*"
+                       style="display: none">
+                <button mat-stroked-button type="button" (click)="fileInput.click()" class="upload-btn">
+                    <mat-icon>attach_file</mat-icon>
+                    Choose File
+                </button>
+                <span class="file-name" *ngIf="selectedFileName">{{selectedFileName}}</span>
+                <button mat-icon-button 
+                        *ngIf="selectedFile" 
+                        (click)="removeFile()" 
+                        type="button"
+                        color="warn">
+                    <mat-icon>close</mat-icon>
+                </button>
+            </div>
+            
+            <!-- Image Preview -->
+            <div class="image-preview" *ngIf="imagePreview">
+                <img [src]="imagePreview" alt="Preview">
+                <p class="preview-label">Image Preview</p>
+            </div>
+        </div>
+
+        <button mat-raised-button 
+                color="primary" 
+                type="submit" 
+                [disabled]="taskForm.invalid"
+                (click)="postTask()">
+            Post Task
+        </button> 
+    </form>
+</div>

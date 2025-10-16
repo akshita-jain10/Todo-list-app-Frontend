@@ -1,0 +1,70 @@
+<div class="task-list">
+    <mat-card class="task-card" *ngFor="let task of listOfTask">
+
+        <div class="task-details">
+            <div class="task-details">
+                <h2 class="task-name">
+                    {{task.title}}
+                    <mat-icon *ngIf="task.taskStatus === 'COMPLETED'" color="primary">check_circle</mat-icon>
+                </h2>
+                <p class="task-description">{{task.description}}</p>
+            </div>
+
+            <mat-divider></mat-divider>
+            <div class="task-info">
+                <div class="info-row">
+                    <span class=" info-label">Due Date:</span>
+                    <span class=" info-value">{{task.dueDate | date: 'MMM d, y'}}</span>
+                </div>
+                <div class="info-row">
+                    <span class=" info-label">Employee:</span>
+                    <span class=" info-value">{{task.employeeName }}</span>
+                </div>
+                <div class="info-row">
+                    <span class=" info-label">Priority:</span>
+                    <span class=" info-value">{{task.priority | titlecase}}</span>
+                </div>
+                <div class="info-row">
+                    <span class=" info-label">Status:</span>
+                    <span class=" info-value">{{task.taskStatus | titlecase}}</span>
+                </div>
+            </div>
+            <mat-divider></mat-divider>
+            <div class="row" style="display: flex ; justify-content: space-between; align-items: center;">
+                <div style="width: 50%;">
+                    <button mat-icon-button color="accent" class="view-button"
+                        routerLink="/employee/task-details/{{task.id}}"> <mat-icon>visibility</mat-icon></button>
+                    <mat-icon [matMenuTriggerFor]="statusMenu" style="color: cadetblue;">edit</mat-icon>
+                    <mat-menu #statusMenu="matMenu">
+                        <button mat-menu-item (click)="updateStatus(task.id, 'Inprogress')">Inprogress</button>
+                        <button mat-menu-item (click)="updateStatus(task.id, 'Completed')">Completed</button>
+                    </mat-menu>
+                </div>
+                <div style="width: 50%;">
+                    <div class="alert-badge"
+                        *ngIf="(isUrgent(task.dueDate) || isOverdue(task.dueDate)) && task.taskStatus !== 'COMPLETED'">
+                        <mat-icon class="alert-icon">{{isOverdue(task.dueDate) ? 'error' : 'warning'}}</mat-icon>
+                        <span class="alert-text">{{getAlertMessage(task.dueDate)}}</span>
+                    </div>
+
+                </div>
+            </div>
+            <!-- <div class="actions">
+    
+    
+    
+    <div class="alert-badge" 
+     *ngIf="(isUrgent(task.dueDate) || isOverdue(task.dueDate)) && task.taskStatus !== 'COMPLETED'">
+            <mat-icon class="alert-icon">{{isOverdue(task.dueDate) ? 'error' : 'warning'}}</mat-icon>
+            <span class="alert-text">{{getAlertMessage(task.dueDate)}}</span>
+        </div>
+    
+</div> -->
+
+        </div>
+    </mat-card>
+</div>
+<div class="chart">
+    <h2>Weekly Task Statistics</h2>
+    <app-statistics></app-statistics>
+</div>

@@ -1,0 +1,15 @@
+<div class="week-controls">
+  <button mat-raised-button color="primary" (click)="prevWeek()">Previous Week</button>
+  <span class="week-label">{{ weekLabel }}</span>
+  <button mat-raised-button color="accent" (click)="nextWeek()">Next Week</button>
+</div>
+
+<div id="chart" *ngIf="chartOptions">
+  <apx-chart
+    [series]="chartOptions.series"
+    [chart]="chartOptions.chart"
+    [labels]="chartOptions.labels"
+    [legend]="chartOptions.legend"
+    [responsive]="chartOptions.responsive"
+  ></apx-chart>
+</div>

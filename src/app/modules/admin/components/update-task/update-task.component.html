@@ -1,0 +1,102 @@
+<div class="container">
+  <h2>Update Task</h2>
+
+  <form [formGroup]="updateTaskForm">
+
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Title</mat-label>
+      <input matInput type="text" placeholder="Title" formControlName="title" />
+      <mat-error *ngIf="updateTaskForm.get('title')?.hasError('required')">This Input Is Required!</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Description</mat-label>
+      <textarea matInput placeholder="Description" formControlName="description" rows="4"></textarea>
+      <mat-error *ngIf="updateTaskForm.get('description')?.hasError('required')">This Input Is Required!</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Due Date</mat-label>
+      <input matInput [matDatepicker]="dueDatePicker" placeholder="Choose a due date" formControlName="dueDate" />
+      <mat-datepicker-toggle matSuffix [for]="dueDatePicker"></mat-datepicker-toggle>
+      <mat-datepicker #dueDatePicker></mat-datepicker>
+      <mat-error *ngIf="updateTaskForm.get('dueDate')?.hasError('required')">This Input Is Required!</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Select the Priority</mat-label>
+      <mat-select formControlName="priority" name="Priority">
+        <mat-option *ngFor="let priority of listOfPriorities" [value]="priority">{{priority}}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="updateTaskForm.get('priority')?.hasError('required')">This Input Is Required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Select the Employee</mat-label>
+      <mat-select formControlName="employeeId" name="employeeId">
+        <mat-option *ngFor="let employee of listOfEmployees" [value]="employee.id">{{employee.name}}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="updateTaskForm.get('employeeId')?.hasError('required')">This Input Is Required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Select the Task Status</mat-label>
+      <mat-select formControlName="taskStatus" name="taskStatus">
+        <mat-option *ngFor="let status of listOfStatus" [value]="status">{{status}}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="updateTaskForm.get('taskStatus')?.hasError('required')">This Input Is Required</mat-error>
+    </mat-form-field>
+
+    <!-- NEW: File Upload Section -->
+    <div class="file-upload-section">
+      <label class="file-label">Update Attachment (Optional)</label>
+      
+      <!-- Show existing attachment -->
+      <div class="existing-attachment" *ngIf="existingAttachment && !selectedFile">
+        <div class="attachment-info">
+          <mat-icon>attachment</mat-icon>
+          <span>{{existingAttachment.name}}</span>
+          <button mat-icon-button (click)="viewExistingAttachment()" type="button" color="primary">
+            <mat-icon>visibility</mat-icon>
+          </button>
+        </div>
+        <img [src]="getImageUrl(existingAttachment.url)" alt="Current attachment" class="existing-image">
+      </div>
+
+      <div class="file-input-wrapper">
+        <input type="file" 
+               #fileInput 
+               (change)="onFileSelected($event)" 
+               accept="image/*"
+               style="display: none">
+        <button mat-stroked-button type="button" (click)="fileInput.click()" class="upload-btn">
+          <mat-icon>attach_file</mat-icon>
+          {{ existingAttachment ? 'Replace File' : 'Choose File' }}
+        </button>
+        <span class="file-name" *ngIf="selectedFileName">{{selectedFileName}}</span>
+        <button mat-icon-button 
+                *ngIf="selectedFile" 
+                (click)="removeFile()" 
+                type="button"
+                color="warn">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+      
+      <!-- New Image Preview -->
+      <div class="image-preview" *ngIf="imagePreview">
+        <img [src]="imagePreview" alt="New preview">
+        <p class="preview-label">New Image Preview</p>
+      </div>
+    </div>
+
+    <button mat-raised-button 
+            color="primary" 
+            type="submit" 
+            [disabled]="updateTaskForm.invalid" 
+            (click)="updateTask()">
+      Update Task
+    </button>
+
+  </form>
+</div>

@@ -1,0 +1,18 @@
+.week-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.week-label {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+}
+
+#chart {
+  display: flex;
+  justify-content: center;
+}

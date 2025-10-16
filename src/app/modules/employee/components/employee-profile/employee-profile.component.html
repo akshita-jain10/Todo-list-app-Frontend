@@ -1,0 +1,74 @@
+<div class="profile-wrapper">
+    <button mat-button class="profile-button" (click)="toggleProfile()">
+        <img [src]="employee.profilePicture" [alt]="employee.name" class="profile-avatar" />
+        <!-- <span class="profile-name">{{ employee.name }}</span> -->
+    </button>
+    <div class="profile-modal" *ngIf="showProfile" (click)="closeProfile()">
+        <div class="profile-modal-content" (click)="$event.stopPropagation()">
+
+            <div class="profile-header">
+                <button mat-icon-button class="close-button" (click)="closeProfile()">
+                    <mat-icon>close</mat-icon></button>
+                <div class="profile-header-content">
+                    <img [src]="employee.profilePicture" [alt]="employee.name" class="profile-header-avatar" />
+                    <h2 class="profile-header-name">{{ employee.name }}</h2>
+                    <p class="profile-header-role">{{ employee.role }}</p>
+                </div>
+            </div>
+            <div class="profile-details">
+                <div class="profile-detail-item">
+                    <mat-icon class="detail-icon">mail</mat-icon>
+                    <div class="detail-content">
+                        <p class="detail-label">Email</p>
+                        <p class="detail-value">{{ employee.email }}</p>
+                    </div>
+                </div>
+
+                <div class="profile-detail-item" *ngIf="employee.phone !== 'N/A'">
+                    <mat-icon class="detail-icon">phone</mat-icon>
+                    <div class="detail-content">
+                        <p class="detail-label">Phone</p>
+                        <p class="detail-value">{{ employee.phone }}</p>
+                    </div>
+                </div>
+
+                <div class="profile-detail-item">
+                    <mat-icon class="detail-icon">work</mat-icon>
+                    <div class="detail-content">
+                        <p class="detail-label">Department</p>
+                        <p class="detail-value">{{ employee.department }}</p>
+                    </div>
+                </div>
+
+                <div class="profile-detail-item" *ngIf="employee.location !== 'N/A'">
+                    <mat-icon class="detail-icon">location_on</mat-icon>
+                    <div class="detail-content">
+                        <p class="detail-label">Location</p>
+                        <p class="detail-value">{{ employee.location }}</p>
+                    </div>
+                </div>
+
+                <div class="profile-detail-item" *ngIf="employee.joinDate !== 'N/A'">
+                    <mat-icon class="detail-icon">calendar_today</mat-icon>
+                    <div class="detail-content">
+                        <p class="detail-label">Join Date</p>
+                        <p class="detail-value">{{ employee.joinDate }}</p>
+                    </div>
+                </div>
+
+                <div class="profile-detail-item">
+                    <mat-icon class="detail-icon">badge</mat-icon>
+                    <div class="detail-content">
+                        <p class="detail-label">Employee ID</p>
+                        <p class="detail-value">{{ employee.employeeId }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="profile-footer">
+                <button mat-raised-button color="primary" (click)="closeProfile()" class="close-footer-button">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

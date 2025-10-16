@@ -1,0 +1,105 @@
+.container-fluid {
+  padding: 20px;
+}
+
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.loading-spinner p {
+  margin-top: 16px;
+  color: #666;
+}
+
+.table-container {
+  margin: 20px 0;
+  overflow-x: auto;
+}
+
+.employee-info {
+  line-height: 1.4;
+}
+
+.email-text {
+  font-size: 0.875rem;
+  color: #666;
+  margin-top: 4px;
+}
+
+.due-date {
+  font-size: 0.875rem;
+  color: #666;
+  margin-top: 4px;
+}
+
+.error-message {
+  font-size: 0.75rem;
+  color: #f44336;
+  margin-top: 4px;
+  max-width: 200px;
+  word-break: break-word;
+}
+
+.action-button {
+  margin: 0 4px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+}
+
+.empty-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.email-details {
+  margin-bottom: 20px;
+}
+
+.email-details p {
+  margin: 8px 0;
+}
+
+.email-content-card {
+  margin-top: 16px;
+}
+
+.email-content-card pre {
+  white-space: pre-wrap;
+  font-family: inherit;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Responsive table */
+@media (max-width: 768px) {
+  .container-fluid {
+    padding: 10px;
+  }
+  
+  .table-container {
+    font-size: 0.875rem;
+  }
+  .header-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.email-icon {
+  color: #1976d2; 
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+}

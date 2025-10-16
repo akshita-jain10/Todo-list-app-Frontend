@@ -1,0 +1,103 @@
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #3f51b5;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+
+        mat-form-field {
+            margin-top: 20px;
+        }
+
+        button[type="submit"] {
+            align-self: center;
+            margin-top: 16px;
+        }
+    }
+}
+
+/* NEW: File Upload Styles */
+.file-upload-section {
+    margin: 20px 0;
+    padding: 20px;
+    border: 2px dashed #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.file-label {
+    display: block;
+    font-weight: 500;
+    color: #666;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.file-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.upload-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.file-name {
+    flex: 1;
+    color: #555;
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.image-preview {
+    margin-top: 16px;
+    text-align: center;
+}
+
+.image-preview img {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    object-fit: contain;
+}
+
+.preview-label {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #999;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 10px;
+
+        form {
+            mat-form-field {
+                margin-bottom: 10px;
+            }
+        }
+    }
+
+    .file-input-wrapper {
+        flex-wrap: wrap;
+    }
+
+    .image-preview img {
+        max-height: 200px;
+    }
+}
